@@ -1,0 +1,138 @@
+{% extends 'public.html' %}
+{% block body %}
+<header id="home">
+  <div class="container bar">
+    {{ logo() }}
+    <nav id="navigation" aria-label="Main navigation">
+      <a href="#home" aria-current="page">Home</a>
+      <a href="#how">How it works</a>
+      <a href="#farmers">For farmers</a>
+      <a href="#faq">FAQs</a>
+    </nav>
+    <div class="account">
+      <a href="{{ url_for('login') }}">Sign in</a>
+      <a class="button" href="{{ url_for('register') }}">Get started {{ arrow() }}</a>
+      <button id="menu" aria-expanded="false" aria-controls="navigation" aria-label="Menu">
+        <svg viewBox="0 0 24 24"><path d="M3 5h18M3 12h18M3 19h18"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+<main>
+  <section class="hero" aria-labelledby="headline">
+    <video id="fields" aria-hidden="true" muted loop playsinline preload="none"
+           poster="{{ url_for('static', filename='terraces.webp') }}"
+           src="{{ url_for('static', filename='terraces.mp4') }}"></video>
+    <div class="container">
+      <div class="eyebrow">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22v-6Q12 7 2 7q0 10 10 10m0-4Q12 2 22 2q0 11-10 11"/></svg>
+        Philippine farmers’ market
+      </div>
+      <h1 id="headline">From local farms<br><em>to your table.</em></h1>
+      <p>Buy fresh produce directly from Filipino farmers. See where it’s grown and track your order to delivery.</p>
+      <div class="actions">
+        <a class="button gold" href="{{ url_for('register', role='buyer') }}">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9h20l-3 11H5L2 9Zm4 0 4-6m8 6-4-6m-5 10 .5 3m5.5-3-.5 3"/></svg>
+          Shop produce
+        </a>
+        <a class="button outline" href="{{ url_for('register', role='farmer') }}">Sell on E-TABO {{ arrow() }}</a>
+      </div>
+    </div>
+    <button id="playback" aria-label="Play background video" hidden>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path class="pause" d="M8 5v14m8-14v14"/><path class="play" d="M7 4v16l12-8Z"/></svg>
+    </button>
+  </section>
+
+  <section id="how" class="container steps" aria-label="How it works">
+    <article>
+      <svg viewBox="0 0 64 64" aria-hidden="true">
+        <circle fill="#ffc958" stroke="none" cx="39" cy="21" r="11"/>
+        <path d="M4 33q25 0 48 22M5 42q15 1 32 15M10 52l10 5M29 39q14-10 31-9M39 45q10-7 21-7m-13 12 11-4M17 34V22Q17 11 4 11q0 13 13 13m0-6Q17 5 30 5q0 14-13 13"/>
+      </svg>
+      <div><h2>Find local produce</h2><p>Browse by crop or location and compare prices per unit.</p></div>
+    </article>
+    <article>
+      <svg viewBox="0 0 64 64" aria-hidden="true">
+        <path d="m10 33 5 21h34l5-21" fill="#ffda86"/>
+        <path d="M6 27h52v6H6zM16 27 26 9m22 18L38 9M23 40l1 8m8-8v8m9-8-1 8"/>
+        <circle cx="26" cy="9" r="2" fill="currentColor"/><circle cx="38" cy="9" r="2" fill="currentColor"/>
+      </svg>
+      <div><h2>Buy from farmers</h2><p>Choose your quantity and place an order directly with the grower.</p></div>
+    </article>
+    <article>
+      <svg viewBox="0 0 64 64" aria-hidden="true">
+        <path fill="#ffda86" d="M24 21c0 9 12 21 12 21s12-12 12-21a12 12 0 0 0-24 0Z"/>
+        <circle cx="36" cy="21" r="4" fill="#fcfbf4"/>
+        <path d="M44 39h6a7 7 0 0 1 0 14H18" stroke-dasharray="4 5"/>
+        <circle cx="12" cy="53" r="5"/><path d="m7 27 4 4 8-10"/>
+      </svg>
+      <div><h2>Track your order</h2><p>Follow each update from preparation to delivery in My Orders.</p></div>
+    </article>
+  </section>
+
+  <section id="farmers">
+    <div class="container split">
+      <div>
+        <div class="eyebrow">For farmers</div>
+        <h2>Sell your harvest<br><em>on your terms.</em></h2>
+        <a class="button gold" href="{{ url_for('register', role='farmer') }}">Join as a farmer {{ arrow() }}</a>
+      </div>
+      <ol>
+        <li><h3>List what’s in season</h3><p>Add a photo, set your price and unit, and submit your listing for review.</p></li>
+        <li><h3>Manage incoming orders</h3><p>Check your available stock, respond to buyers, and share delivery updates.</p></li>
+        <li><h3>Plan your next harvest</h3><p>Use your sales history and local price comparisons to decide what to offer next.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="faq" class="container split">
+    <h2>Common questions</h2>
+    <div>
+      <details><summary>How do I start buying?</summary><p><a href="{{ url_for('register', role='buyer') }}">Create a buyer account</a>, then sign in to open the marketplace. Search for a product and select Buy Now to enter your quantity and delivery details.</p></details>
+      <details><summary>How do I pay for my order?</summary><p>E-TABO uses cash on delivery. Check your total before placing the order and pay when it arrives.</p></details>
+      <details><summary>Where can I see where my food comes from?</summary><p>Look for the farmer’s location on the product listing. After ordering, open My Orders and select your order to see the seller and delivery timeline.</p></details>
+      <details><summary>When will my products appear in the marketplace?</summary><p>An administrator reviews each listing. You can check its status on your farmer dashboard. Buyers can see it once it’s approved.</p></details>
+    </div>
+  </section>
+</main>
+<footer class="container">{{ logo() }} <small>© 2026 E-TABO</small><a href="#home">Back to top ↑</a></footer>
+{% endblock %}
+
+{% block scripts %}
+<script>
+  const menu = document.getElementById('menu');
+  const nav = document.getElementById('navigation');
+  function toggleMenu(open) {
+    nav.classList.toggle('open', open);
+    menu.setAttribute('aria-expanded', String(open));
+  }
+  menu.addEventListener('click', () => toggleMenu(!nav.classList.contains('open')));
+  document.addEventListener('click', event => {
+    if (!menu.contains(event.target)) toggleMenu(false);
+  });
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && nav.classList.contains('open')) {
+      toggleMenu(false);
+      menu.focus();
+    }
+  });
+
+  const video = document.getElementById('fields');
+  const control = document.getElementById('playback');
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  function updatePlayback() {
+    control.hidden = !!video.error;
+    control.classList.toggle('playing', !video.paused);
+    control.setAttribute('aria-label', (video.paused ? 'Play' : 'Pause') + ' background video');
+  }
+  function play() {
+    video.muted = true;
+    video.play().catch(updatePlayback);
+  }
+  for (const event of ['play', 'pause', 'error']) video.addEventListener(event, updatePlayback);
+  control.addEventListener('click', () => video.paused ? play() : video.pause());
+  reducedMotion.addEventListener('change', () => { if (reducedMotion.matches) video.pause(); });
+  updatePlayback();
+  if (!reducedMotion.matches && !navigator.connection?.saveData) play();
+</script>
+{% endblock %}

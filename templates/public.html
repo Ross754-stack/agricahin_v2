@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#103f30">
+  <title>{% block title %}E-TABO | Local farmers’ market{% endblock %}</title>
+  <link rel="icon" href="{{ url_for('static', filename='etabo.svg') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='public.css') }}">
+</head>
+<body>
+  {% macro logo() %}
+    <a class="brand" href="{{ url_for('home') }}" aria-label="E-TABO home">
+      <img src="{{ url_for('static', filename='etabo.svg') }}" alt="" width="44" height="44">E-TABO
+    </a>
+  {% endmacro %}
+  {% macro arrow() %}
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+  {% endmacro %}
+  {% block body %}{% endblock %}
+  {% block scripts %}{% endblock %}
+</body>
+</html>

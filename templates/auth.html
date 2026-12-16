@@ -1,0 +1,31 @@
+{% extends 'public.html' %}
+{% block body %}
+<main class="auth">
+  <aside aria-label="E-TABO">
+    {{ logo() }}
+    <p>From local farms<br><em>to your table.</em></p>
+  </aside>
+  <section>
+    {{ logo() }}
+    <h1>{% block heading %}{% endblock %}</h1>
+    {% if error %}<p class="alert" role="alert">{{ error }}</p>{% endif %}
+    {% block form %}{% endblock %}
+  </section>
+</main>
+{% endblock %}
+
+{% block scripts %}
+<script>
+  const eye = '<path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/>';
+  const hiddenEye = '<path d="M3 3l18 18M10 4q7-1 13 8l-3 4M6 6q-3 2-5 6 8 12 17 6"/>';
+  for (const toggle of document.querySelectorAll('.toggle')) {
+    toggle.addEventListener('click', () => {
+      const field = document.getElementById(toggle.dataset.target);
+      const show = field.type === 'password';
+      field.type = show ? 'text' : 'password';
+      toggle.setAttribute('aria-pressed', String(show));
+      toggle.querySelector('svg').innerHTML = show ? hiddenEye : eye;
+    });
+  }
+</script>
+{% endblock %}

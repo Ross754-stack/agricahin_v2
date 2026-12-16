@@ -1,5 +1,5 @@
 """
-AgriChain AI Service
+E-TABO AI Service
 ====================
 Loads the v2 XGBoost models (risk + complaint) and exposes clean inference
 functions used by both the Flask routes and internal helpers.
@@ -68,7 +68,7 @@ def load_models():
             _RISK_MODEL = joblib.load(os.path.join(AI_BUNDLE_DIR, 'agrichain_risk_model.pkl'))
             _COMPLAINT_MODEL = joblib.load(os.path.join(AI_BUNDLE_DIR, 'agrichain_complaint_model.pkl'))
             _ENCODERS = joblib.load(os.path.join(AI_BUNDLE_DIR, 'agrichain_encoders.pkl'))
-        print("[AI] AgriChain XGBoost models loaded successfully.")
+        print("[AI] E-TABO XGBoost models loaded successfully.")
         return True
     except Exception as exc:
         _LOAD_ERROR = str(exc)

@@ -1,5 +1,5 @@
 """
-AgriChain Database Seeder
+E-TABO Database Seeder
 =========================
 Creates all tables in the local SQLite database and populates them with
 realistic demo data so the app is fully usable out of the box.
@@ -274,7 +274,7 @@ def seed():
 
         print()
         print("=" * 55)
-        print("  AgriChain database seeded successfully!")
+        print("  E-TABO database seeded successfully!")
         print("=" * 55)
         print()
         print("  Test accounts (password: password123 for all)")

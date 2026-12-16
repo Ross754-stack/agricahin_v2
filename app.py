@@ -779,99 +779,18 @@ def get_product_preview_url(product):
     return url_for('marketplace')
 
 def serialize_product_preview(product):
+    quantity = get_available_quantity(product)
     unit = product.unit or 'unit'
     return {
         'name': product.name or 'Unnamed Product',
         'price': float(product.price or 0),
+        'quantity': format_quantity(quantity),
         'unit': unit,
+        'quantity_label': f"{format_quantity(quantity)} {unit}",
         'location': product.farmer.location if product.farmer else 'Location not listed',
         'farmer': product.farmer.username if product.farmer else 'Unknown farmer',
         'image': url_for('static', filename=f'uploads/{product.image}') if product.image else '',
         'url': get_product_preview_url(product)
-    }
-
-def product_price_key(product):
-    name = (product.name or '').strip().lower()
-    unit = (getattr(product, 'unit', None) or 'unit').strip().lower()
-    return f"{name or f'product-{product.id}'}::{unit}"
-
-def build_farmer_price_comparison_rows(farmer_products, market_products, farmer_id):
-    own_groups = {}
-    for product in farmer_products:
-        key = product_price_key(product)
-        group = own_groups.setdefault(key, {
-            'name': product.name or 'Unnamed Product',
-            'unit': product.unit or 'unit',
-            'prices': []
-        })
-        group['prices'].append(float(product.price or 0))
-
-    market_groups = {}
-    for product in market_products:
-        key = product_price_key(product)
-        group = market_groups.setdefault(key, {
-            'prices': [],
-            'other_prices': [],
-            'other_farmers': set()
-        })
-        price = float(product.price or 0)
-        group['prices'].append(price)
-        if product.farmer_id != farmer_id:
-            group['other_prices'].append(price)
-            if product.farmer_id:
-                group['other_farmers'].add(product.farmer_id)
-
-    rows = []
-    for key, own in own_groups.items():
-        own_prices = own['prices']
-        own_avg_price = sum(own_prices) / len(own_prices) if own_prices else 0
-        market = market_groups.get(key, {})
-        peer_prices = market.get('other_prices', [])
-        peer_avg_price = sum(peer_prices) / len(peer_prices) if peer_prices else 0
-        price_difference = (
-            ((own_avg_price - peer_avg_price) / peer_avg_price) * 100
-            if peer_avg_price else 0
-        )
-
-        if not peer_prices:
-            price_position = 'No peer match'
-            price_tone = 'gray'
-        elif price_difference > 15:
-            price_position = 'Above peers'
-            price_tone = 'amber'
-        elif price_difference < -15:
-            price_position = 'Below peers'
-            price_tone = 'blue'
-        else:
-            price_position = 'Within range'
-            price_tone = 'green'
-
-        rows.append({
-            'name': own['name'],
-            'unit': own['unit'],
-            'own_avg_price': own_avg_price,
-            'own_min_price': min(own_prices) if own_prices else 0,
-            'own_max_price': max(own_prices) if own_prices else 0,
-            'market_avg_price': peer_avg_price,
-            'min_price': min(peer_prices) if peer_prices else 0,
-            'max_price': max(peer_prices) if peer_prices else 0,
-            'listing_count': len(peer_prices),
-            'farmer_count': len(market.get('other_farmers', set())),
-            'has_comparison': bool(peer_prices),
-            'price_difference': price_difference,
-            'price_position': price_position,
-            'price_tone': price_tone
-        })
-
-    return sorted(rows, key=lambda row: (not row['has_comparison'], row['name'].lower(), row['unit'].lower()))
-
-def build_price_comparison_summary(rows):
-    peer_prices = [row['market_avg_price'] for row in rows if row['market_avg_price']]
-    return {
-        'product_types': len(rows),
-        'comparable_groups': sum(1 for row in rows if row['has_comparison']),
-        'peer_listing_count': sum(row['listing_count'] for row in rows),
-        'average_market_price': sum(peer_prices) / len(peer_prices) if peer_prices else 0
     }
 
 def send_notifications(users, message):
@@ -1000,7 +919,7 @@ def is_crop_news(title, summary):
 def fetch_feed_items(feed):
     request = Request(
         feed['url'],
-        headers={'User-Agent': 'AgriChain crop news reader/1.0'}
+        headers={'User-Agent': 'E-TABO crop news reader/1.0'}
     )
 
     with urlopen(request, timeout=6) as response:
@@ -1105,7 +1024,10 @@ def get_live_crop_news(force_refresh=False):
 
 @app.route('/')
 def home():
-    return redirect('/login')
+    if current_user.is_authenticated:
+        destination = {'farmer': 'dashboard', 'admin': 'admin'}.get(current_user.role, 'marketplace')
+        return redirect(url_for(destination))
+    return render_template('home.html')
 
 @app.route('/notifications')
 @login_required
@@ -1322,9 +1244,10 @@ def analytics():
         if (order.status or '').lower() == 'approved'
     ]
 
-    market_products = get_approved_products()
+    market_products = Product.query.filter_by(is_deleted=False).all()
+    market_orders = Order.query.all()
     seller_rows = build_market_rows(products, orders)
-    market_rows = build_market_rows(market_products, [])
+    market_rows = build_market_rows(market_products, market_orders)
     market_rows_by_key = {
         row.get('key') or f"{row['name'].lower()}::{row['unit'].lower()}": row
         for row in market_rows
@@ -1454,15 +1377,10 @@ def market_insights():
     if current_user.role != 'farmer':
         return redirect(url_for('marketplace'))
 
-    farmer_products = Product.query.filter_by(farmer_id=current_user.id, is_deleted=False).all()
-    ensure_product_reviews(farmer_products)
-    market_products = get_approved_products()
-    market_rows = build_farmer_price_comparison_rows(
-        farmer_products,
-        market_products,
-        current_user.id
-    )
-    market_summary = build_price_comparison_summary(market_rows)
+    products = Product.query.filter_by(is_deleted=False).all()
+    orders = Order.query.all()
+    market_rows = build_market_rows(products, orders)
+    market_summary = build_market_summary(market_rows)
 
     return render_template(
         'market_insights.html',
@@ -1504,7 +1422,7 @@ def dashboard():
     if demand_artifact is None:
         demand_artifact = train_demand_model(all_products, all_orders)
 
-    market_rows = build_market_rows(get_approved_products(), [])
+    market_rows = build_market_rows(all_products, all_orders)
     demand_predictions = predict_demand_for_products(
         products,
         all_orders,
@@ -1616,7 +1534,7 @@ def admin_download_report():
     products = Product.query.all()
     orders = Order.query.all()
     csv_data = make_report_csv(products, orders)
-    filename = f"agrichain-sales-demand-report-{datetime.now().strftime('%Y%m%d')}.csv"
+    filename = f"e-tabo-sales-demand-report-{datetime.now().strftime('%Y%m%d')}.csv"
 
     return Response(
         csv_data,
@@ -1633,7 +1551,7 @@ def admin_download_training_data():
     products = Product.query.filter_by(is_deleted=False).all()
     orders = Order.query.all()
     csv_data = make_training_csv(products, orders)
-    filename = f"agrichain-demand-training-data-{datetime.now().strftime('%Y%m%d')}.csv"
+    filename = f"e-tabo-demand-training-data-{datetime.now().strftime('%Y%m%d')}.csv"
 
     return Response(
         csv_data,
@@ -1718,14 +1636,14 @@ def admin_update_user_status(user_id):
         user.disabled = True
         db.session.add(Notification(
             user_id=user.id,
-            message="Your AgriChain account was suspended by admin. Please contact support."
+            message="Your E-TABO account was suspended by admin. Please contact support."
         ))
         flash(f"{user.username} was suspended.", "success")
     elif action == 'activate':
         user.disabled = False
         db.session.add(Notification(
             user_id=user.id,
-            message="Your AgriChain account was reactivated by admin."
+            message="Your E-TABO account was reactivated by admin."
         ))
         flash(f"{user.username} was reactivated.", "success")
     else:
@@ -1959,7 +1877,10 @@ def order(product_id):
             return redirect(url_for('order', product_id=product_id))
 
         if order_quantity > available_quantity:
-            flash("Requested quantity is above the available amount for this product.", "error")
+            flash(
+                f"Only {format_quantity(available_quantity)} {product.unit or 'unit'} available.",
+                "error"
+            )
             return redirect(url_for('order', product_id=product_id))
 
         shipping_address = request.form.get('shipping_address', '').strip()

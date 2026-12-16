@@ -7,22 +7,12 @@
   /* ── Dashboard hero ── */
   .db-hero {
     position: relative; overflow: hidden; border-radius: var(--r-xl); padding: 28px; margin-bottom: 20px; color: #fff;
-    background: linear-gradient(135deg, #14532d 0%, #166534 52%, #0f766e 100%);
-    box-shadow: 0 18px 40px rgba(20,83,45,.22);
-  }
-  .db-hero::before {
-    content: ''; position: absolute; top: -45%; right: -6%; width: 400px; height: 400px; border-radius: 50%;
-    background: radial-gradient(circle, rgba(74,222,128,.26) 0%, transparent 70%);
-  }
-  .db-hero::after {
-    content: ''; position: absolute; inset: 0; opacity: .05; pointer-events: none;
-    background-image: linear-gradient(rgba(255,255,255,.6) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.6) 1px, transparent 1px);
-    background-size: 36px 36px;
+    box-shadow: var(--shadow-sm);
   }
   .db-hero-inner { position: relative; z-index: 1; display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
-  .db-hello { font-size: 13px; font-weight: 700; color: #86efac; letter-spacing: .06em; text-transform: uppercase; margin-bottom: 6px; }
+  .db-hello { font-size: 13px; font-weight: 700; color: var(--sun); letter-spacing: .06em; text-transform: uppercase; margin-bottom: 6px; }
   .db-title { font-size: 28px; font-weight: 800; letter-spacing: -.03em; line-height: 1.15; }
-  .db-sub { font-size: 14px; color: rgba(248,250,252,.75); margin-top: 6px; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .db-sub { font-size: 14px; color: #f3f7ed; margin-top: 6px; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
   .db-sub svg { width: 15px; height: 15px; stroke: currentColor; fill: none; stroke-width: 2; }
   .db-actions { display: flex; gap: 10px; flex-wrap: wrap; }
   .db-btn-light { background: #fff; color: var(--green-800); border-color: #fff; }
@@ -103,10 +93,10 @@
   <div class="db-hero-inner">
     <div>
       <div class="db-hello" id="dbGreeting">Welcome back</div>
-      <div class="db-title">{{ current_user.username }} 👨‍🌾</div>
+      <div class="db-title">{{ current_user.username }}</div>
       <div class="db-sub">
         <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
-        {{ current_user.location or 'Location not set' }} &middot; Here's an overview of your farm activity
+        {{ current_user.location or 'Location not set' }}
       </div>
     </div>
     <div class="db-actions">

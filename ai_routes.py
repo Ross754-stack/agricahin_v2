@@ -1,5 +1,5 @@
 """
-AgriChain AI Blueprint
+E-TABO AI Blueprint
 ======================
 Exposes RESTful endpoints for the AI inference service.
 

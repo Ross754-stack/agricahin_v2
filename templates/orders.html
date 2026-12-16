@@ -8,23 +8,15 @@
   .ord-hero {
     position: relative; overflow: hidden; border-radius: var(--r-xl);
     padding: 28px; margin-bottom: 20px; color: #fff;
-    background: linear-gradient(135deg, #14532d 0%, #166534 52%, #0f766e 100%);
-    box-shadow: 0 18px 40px rgba(20,83,45,.22);
-  }
-  .ord-hero::before {
-    content: ''; position: absolute; top: -42%; right: -6%; width: 380px; height: 380px; border-radius: 50%;
-    background: radial-gradient(circle, rgba(74,222,128,.25) 0%, transparent 70%);
-  }
-  .ord-hero::after {
-    content: '🛒'; position: absolute; right: 28px; bottom: -18px; font-size: 112px; opacity: .10; transform: rotate(-10deg);
+    box-shadow: var(--shadow-sm);
   }
   .ord-hero-inner { position: relative; z-index: 1; display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
-  .ord-kicker { font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: #86efac; margin-bottom: 6px; }
+  .ord-kicker { font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--sun); margin-bottom: 6px; }
   .ord-title { font-size: 28px; font-weight: 800; letter-spacing: -.03em; line-height: 1.15; }
   .ord-sub { font-size: 14px; color: rgba(248,250,252,.78); margin-top: 6px; }
   .ord-count-pill {
     display: inline-flex; align-items: center; gap: 8px; padding: 10px 16px; border-radius: 999px;
-    background: rgba(255,255,255,.14); border: 1px solid rgba(255,255,255,.22); font-size: 13px; font-weight: 700;
+    background: #0b382aa8; border: 1px solid #ffffff66; font-size: 13px; font-weight: 700;
   }
   .ord-count-pill b { font-size: 18px; }
   .ord-btn-light { background: #fff; color: var(--green-800); border-color: #fff; }

@@ -8,23 +8,15 @@
   .mk-hero {
     position: relative; overflow: hidden; border-radius: var(--r-xl);
     padding: 28px 28px 26px; margin-bottom: 20px; color: #fff;
-    background: linear-gradient(135deg, #14532d 0%, #166534 50%, #0f766e 100%);
-    box-shadow: 0 18px 40px rgba(20,83,45,.22);
-  }
-  .mk-hero::before {
-    content: ''; position: absolute; top: -40%; right: -8%; width: 380px; height: 380px; border-radius: 50%;
-    background: radial-gradient(circle, rgba(74,222,128,.25) 0%, transparent 70%);
-  }
-  .mk-hero::after {
-    content: '🌾'; position: absolute; right: 28px; bottom: -18px; font-size: 120px; opacity: .12; transform: rotate(-12deg);
+    box-shadow: var(--shadow-sm);
   }
   .mk-hero-inner { position: relative; z-index: 1; display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
-  .mk-kicker { font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: #86efac; margin-bottom: 6px; }
+  .mk-kicker { font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--sun); margin-bottom: 6px; }
   .mk-title { font-size: 28px; font-weight: 800; letter-spacing: -.03em; line-height: 1.15; }
-  .mk-sub { font-size: 14px; color: rgba(248,250,252,.75); margin-top: 6px; }
+  .mk-sub { font-size: 14px; color: #f3f7ed; margin-top: 6px; }
   .mk-count-pill {
     display: inline-flex; align-items: center; gap: 8px; padding: 10px 16px; border-radius: 999px;
-    background: rgba(255,255,255,.14); border: 1px solid rgba(255,255,255,.22); font-size: 13px; font-weight: 700;
+    background: #0b382aa8; border: 1px solid #ffffff66; font-size: 13px; font-weight: 700;
   }
   .mk-count-pill b { font-size: 18px; }
 
@@ -64,13 +56,15 @@
     font: inherit; font-size: 13px; font-weight: 700; transition: all .15s;
   }
   .mk-chip:hover { border-color: var(--green-300); color: var(--green-800); }
-  .mk-chip.active { background: var(--green-600); border-color: var(--green-600); color: #fff; box-shadow: 0 6px 14px rgba(22,163,74,.25); }
+  .mk-chip.active { background: var(--green-600); border-color: var(--green-600); color: #fff; box-shadow: 0 6px 14px rgba(16,63,48,.14); }
   .mk-chip .n { font-size: 11px; padding: 1px 7px; border-radius: 99px; background: rgba(0,0,0,.07); }
   .mk-chip.active .n { background: rgba(255,255,255,.25); }
 
   .mk-result-line { font-size: 13px; color: var(--txt2); margin-bottom: 14px; font-weight: 600; }
 
   /* ── Cards ── */
+  .mk-card .product-img-placeholder { background: linear-gradient(145deg, #fcf7e4, #e9efce); }
+  .mk-card:nth-child(even) .product-img-placeholder { background: linear-gradient(145deg, #eff6e7, #d6ead9); }
   .mk-card { position: relative; border-radius: 20px; transition: box-shadow .2s, transform .2s, border-color .2s; }
   .mk-card:hover { border-color: var(--green-300); }
   .mk-card.is-hidden { display: none; }
@@ -110,7 +104,7 @@
     .mk-sort { width: 100%; }
     .mk-chips { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 4px; margin-right: -12px; scrollbar-width: none; }
     .mk-chips::-webkit-scrollbar { display: none; }
-    .mk-chip { flex-shrink: 0; }
+    .mk-chip { flex-shrink: 0; padding: 8px 10px; }
   }
   @media (prefers-reduced-motion: reduce) {
     .mk-media .product-img, .mk-media .product-img-placeholder { transition: none; }
@@ -133,12 +127,12 @@
 <div class="mk-hero">
   <div class="mk-hero-inner">
     <div>
-      <div class="mk-kicker">AgriChain Marketplace</div>
-      <div class="mk-title">Fresh from the Farm 🛒</div>
-      <div class="mk-sub">Hand-picked produce, straight from local farmers to you.</div>
+      <div class="mk-kicker">E-TABO Marketplace</div>
+      <div class="mk-title">Fresh from the farm</div>
+      <div class="mk-sub">Search by crop or location to find a local grower.</div>
     </div>
     <div class="flex items-center gap-3" style="flex-wrap:wrap">
-      <span class="mk-count-pill"><b>{{ products|length }}</b> product{{ 's' if products|length != 1 }} available</span>
+      <span class="mk-count-pill"><b>{{ ns.instock }}</b> product{{ 's' if ns.instock != 1 }} in stock</span>
       {% if current_user.role == 'farmer' %}
         <a href="{{ url_for('add_product') }}" class="btn btn-sm" style="background:#fff;color:var(--green-800);border-color:#fff">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
@@ -154,12 +148,12 @@
 <div class="mk-toolbar">
   <div class="mk-search">
     <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-    <input type="search" id="mkSearch" placeholder="Search by product, description or location…" autocomplete="off" aria-label="Search products">
+    <input type="search" id="mkSearch" placeholder="Search crops or locations…" autocomplete="off" aria-label="Search products">
     <button type="button" class="mk-clear" id="mkClear" aria-label="Clear search">&#10005;</button>
   </div>
   <select class="mk-sort" id="mkSort" aria-label="Sort products">
     <option value="default">Sort: Featured</option>
-    <option value="organic">Sort: 🌿 Organic First</option>
+    <option value="organic">Sort: Organic First</option>
     <option value="price-asc">Price: Low to High</option>
     <option value="price-desc">Price: High to Low</option>
     <option value="rating">Top Rated</option>
@@ -169,10 +163,10 @@
 </div>
 
 <div class="mk-chips" id="mkChips" role="group" aria-label="Filter products">
-  <button type="button" class="mk-chip active" data-filter="all">All <span class="n">{{ products|length }}</span></button>
-  <button type="button" class="mk-chip" data-filter="instock">In Stock <span class="n">{{ ns.instock }}</span></button>
-  <button type="button" class="mk-chip" data-filter="organic">🌿 Organic <span class="n">{{ ns.organic }}</span></button>
-  <button type="button" class="mk-chip" data-filter="low">Low Stock <span class="n">{{ ns.low }}</span></button>
+  <button type="button" class="mk-chip active" aria-pressed="true" data-filter="all">All <span class="n">{{ products|length }}</span></button>
+  <button type="button" class="mk-chip" aria-pressed="false" data-filter="instock">In Stock <span class="n">{{ ns.instock }}</span></button>
+  <button type="button" class="mk-chip" aria-pressed="false" data-filter="organic">Organic <span class="n">{{ ns.organic }}</span></button>
+  <button type="button" class="mk-chip" aria-pressed="false" data-filter="low">Low Stock <span class="n">{{ ns.low }}</span></button>
 </div>
 
 <div class="mk-result-line" id="mkResultLine" aria-live="polite"></div>
@@ -196,14 +190,14 @@
 
     <div class="mk-media">
       <div class="mk-tags">
-        {% if is_organic %}<span class="mk-tag">🌿 Organic</span>{% endif %}
+        {% if is_organic %}<span class="mk-tag">Organic</span>{% endif %}
         {% if stock <= 0 %}<span class="mk-tag out">Sold out</span>
         {% elif stock <= 5 %}<span class="mk-tag low">Almost gone</span>{% endif %}
       </div>
       {% if p.image %}
         <img class="product-img" src="/static/uploads/{{ p.image }}" alt="{{ p.name }}" loading="lazy">
       {% else %}
-        <div class="product-img-placeholder">🌿</div>
+        <div class="product-img-placeholder"><img src="{{ url_for('static', filename='produce.svg') }}" alt="No product photo" width="110" height="94"></div>
       {% endif %}
     </div>
 
@@ -293,6 +287,7 @@
   }
 
   function apply() {
+    chips.forEach(c => c.setAttribute('aria-pressed', String(c.dataset.filter === filter)));
     var q = search.value.trim().toLowerCase();
     clearBtn.classList.toggle('on', q.length > 0);
 

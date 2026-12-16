@@ -1,8 +1,8 @@
-# AgriChain AI — Use Case Summary
+# E-TABO AI — Use Case Summary
 
 ## Overview
 
-AgriChain integrates two custom-trained **XGBoost machine learning models** loaded from the
+E-TABO integrates two custom-trained **XGBoost machine learning models** loaded from the
 `ai_model/v2/v2_agrichain_ai_bundle/` directory. These models were trained on a synthetic
 dataset of **100,000 orders** that mirrors real agricultural supply-chain dynamics —
 including location pairs, weather conditions, pricing, packaging types, and payment methods.

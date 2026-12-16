@@ -8,15 +8,10 @@
   .od-hero {
     position: relative; overflow: hidden; border-radius: var(--r-xl);
     padding: 26px 28px; margin-bottom: 20px; color: #fff;
-    background: linear-gradient(135deg, #14532d 0%, #166534 52%, #0f766e 100%);
-    box-shadow: 0 18px 40px rgba(20,83,45,.22);
-  }
-  .od-hero::before {
-    content: ''; position: absolute; top: -45%; right: -6%; width: 380px; height: 380px; border-radius: 50%;
-    background: radial-gradient(circle, rgba(74,222,128,.24) 0%, transparent 70%);
+    box-shadow: var(--shadow-sm);
   }
   .od-hero-inner { position: relative; z-index: 1; display: flex; align-items: center; justify-content: space-between; gap: 18px; flex-wrap: wrap; }
-  .od-kicker { font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: #86efac; margin-bottom: 6px; }
+  .od-kicker { font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--sun); margin-bottom: 6px; }
   .od-title { font-size: 26px; font-weight: 800; letter-spacing: -.03em; line-height: 1.15; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
   .od-sub { font-size: 14px; color: rgba(248,250,252,.78); margin-top: 6px; }
   .od-pill {
@@ -125,7 +120,7 @@
 <div class="od-hero">
   <div class="od-hero-inner">
     <div>
-      <div class="od-kicker">AgriChain Order Tracking</div>
+      <div class="od-kicker">E-TABO Order Tracking</div>
       <div class="od-title">
         <span>Order #{{ order.id }}</span>
         <span class="od-pill">{{ order.status }}</span>
